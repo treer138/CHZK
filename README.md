@@ -2,7 +2,7 @@
   <img src="./chzk-lite.svg" width="100%" alt="CHZK Lite · 치직 라이트">
 </p>
 
-<h1 align="center">치직 라이트 · Beta 1</h1>
+<h1 align="center">치직 라이트 · Beta 2</h1>
 
 <p align="center"><a href="LICENSE"><img src="license-badge.svg" width="120" height="24" alt="MIT License"></a></p>
 
@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/treer138/CHZK/releases/download/beta-1/CHZK-Beta-1.zip">↓ 치직 라이트 Beta 1 다운로드 (.zip)</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/beta-1">릴리스 노트</a>
-  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/download/beta-1/SHA256SUMS.txt">SHA-256</a>
+  <strong><a href="https://github.com/treer138/CHZK/releases/download/beta-2/CHZK-Beta-2.zip">↓ 치직 라이트 Beta 2 다운로드 (.zip)</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/beta-2">릴리스 노트</a>
+  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/download/beta-2/SHA256SUMS.txt">SHA-256</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT 라이선스</a>
 </p>
 
@@ -26,6 +26,8 @@
   <a href="#설치하기">설치</a> &nbsp; · &nbsp; <a href="#설정과-사용-예시">추천 설정</a> &nbsp; · &nbsp; <a href="#팝업-수치-읽기">성능 확인</a> &nbsp; · &nbsp; <a href="#문제-해결">문제 해결</a> &nbsp; · &nbsp; <a href="#업데이트와-삭제">업데이트</a>
 </p>
 
+**Beta 2 변경 사항** · 중간광고가 끝난 뒤 소리가 나던 본편이 음소거로 남는 문제를 수정했습니다. 광고 전부터 음소거였다면 그대로 유지합니다.
+
 ## 설치하기
 
 > [!TIP]
@@ -33,7 +35,7 @@
 
 ### 1. 압축 풀기
 
-릴리스의 **Assets**에서 `CHZK-Beta-1.zip`을 받습니다. 계속 보관할 위치에 압축을 모두 풀고 **`extension` 폴더 바로 안에 `manifest.json`이 있는지** 확인하세요. 설치 후에도 브라우저가 이 폴더를 읽으므로 이동하거나 삭제하지 마세요.
+릴리스의 **Assets**에서 `CHZK-Beta-2.zip`을 받습니다. 계속 보관할 위치에 압축을 모두 풀고 **`extension` 폴더 바로 안에 `manifest.json`이 있는지** 확인하세요. 설치 후에도 브라우저가 이 폴더를 읽으므로 이동하거나 삭제하지 마세요.
 
 ```text
 압축을 푼 폴더/
@@ -55,7 +57,7 @@
 2. **개발자 모드**를 켭니다.
 3. **압축해제된 확장 프로그램을 로드** 또는 **Load unpacked**를 누릅니다.
 4. 위에서 확인한 **`extension` 폴더**를 선택합니다. ZIP 파일, 상위 폴더, `manifest.json` 파일을 직접 선택하면 설치되지 않습니다.
-5. 확장 목록에 **치직 라이트 Beta 1**이 표시되고 스위치가 켜졌는지 확인합니다. 자주 사용한다면 브라우저의 확장 메뉴에서 치직 라이트를 도구 모음에 고정하세요.
+5. 확장 목록에 **치직 라이트 Beta 2**이 표시되고 스위치가 켜졌는지 확인합니다. 자주 사용한다면 브라우저의 확장 메뉴에서 치직 라이트를 도구 모음에 고정하세요.
 
 [Chrome 공식 설치 안내](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) · [Edge 공식 설치 안내](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
 

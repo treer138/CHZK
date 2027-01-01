@@ -1,6 +1,6 @@
 (()=>{
   'use strict';
-  const version='Beta 1';
+  const version='Beta 2';
   const config={...cqSettings.video,sharpness:45};
   const selector='video.webplayer-internal-video,.chzzk_player video,.pzp-pc video,.u_rmcplayer video';
   const ads='#preAdVideoContainer,#midAdVideoContainer,[id$="AdPlayerWrapper"],.pre_ad_mini,.mid_ad_mini,.webplayer-internal-core-ad-ui';

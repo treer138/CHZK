@@ -1,0 +1,24 @@
+name: Publish CHZK Lite Beta 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beta-2.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node tests/check.mjs
+          git archive --format=zip -o CHZK-Beta-2.zip HEAD -- extension tests LICENSE PRIVACY.md README.md THIRD_PARTY_NOTICES.md chzk-lite.svg license-badge.svg
+          sha256sum CHZK-Beta-2.zip > SHA256SUMS.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create beta-2 CHZK-Beta-2.zip SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title '치직 라이트 Beta 2' --notes '중간광고 종료 후 본편이 음소거로 남는 문제를 수정했습니다. 광고 전부터 음소거한 경우와 기존 볼륨은 유지합니다. 광고 재생과 건너뛰기는 플레이어에서 처리합니다.
+
+          CHZK-Beta-2.zip을 풀고 확장 관리에서 extension 폴더를 불러오세요. 업데이트할 때는 기존 폴더에 덮어쓴 다음 확장 프로그램과 방송 탭을 새로고침하세요.'
