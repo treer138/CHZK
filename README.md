@@ -4,6 +4,8 @@
 
 <h1 align="center">치직 라이트 · Beta 1</h1>
 
+<p align="center"><a href="LICENSE"><img src="license-badge.svg" width="120" height="24" alt="MIT License"></a></p>
+
 <p align="center">
   치지직 <strong>1080p 라이브와 다시보기</strong>를 더 선명하게, 화면 주사율에 맞춰 더 부드럽게.<br>
   브라우저에서 영상 확대와 프레임 보간을 처리하는 비공식 Chromium 확장 프로그램입니다.
@@ -12,6 +14,7 @@
 <p align="center">
   <strong><a href="https://github.com/treer138/CHZK/releases/download/beta-1/CHZK-Beta-1.zip">↓ 치직 라이트 Beta 1 다운로드 (.zip)</a></strong>
   &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/beta-1">릴리스 노트</a>
+  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/download/beta-1/SHA256SUMS.txt">SHA-256</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT 라이선스</a>
 </p>
 
