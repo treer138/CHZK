@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/README.md
+!/PRIVACY.md
+!/THIRD_PARTY_NOTICES.md
+!/LICENSE
+!/tests/
+!/tests/check.mjs
+!/extension/
+!/extension/*.js
+!/extension/*.json
+!/extension/popup.html
+!/extension/LICENSE-FSR.txt
+!/extension/icons/
+!/extension/icons/*.png

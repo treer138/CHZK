@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
+const base=fileURLToPath(new URL('../extension/',import.meta.url));
+const read=n=>fs.readFileSync(base+n,'utf8');
+const m=JSON.parse(read('manifest.json'));
+assert.equal(m.version,'10.0.0');
+assert.equal(m.name,'치직');
+assert.deepEqual(m.permissions,['storage']);
+assert.deepEqual(m.content_scripts,[{matches:['https://chzzk.naver.com/*'],js:['settings.js','kernels.js','webgpu.js','enhance.js'],run_at:'document_start'}]);
+const scripts=[...m.content_scripts[0].js,'popup.js'];
+const names=[...scripts,'icons','manifest.json','popup.html','LICENSE-FSR.txt'];
+assert.deepEqual(fs.readdirSync(base).sort(),names.sort());
+assert.deepEqual(fs.readdirSync(base+'icons').sort(),Object.values({...m.icons,...m.action.default_icon}).map(x=>x.slice(6)).sort());
+for(const f of [...Object.values(m.icons),...Object.values(m.action.default_icon)])assert(fs.existsSync(base+f));
+for(const f of scripts){
+  const code=read(f);
+  new vm.Script(code,{filename:f});
+  assert.doesNotMatch(code,/\.click\s*\(|\.play\s*\(|\.currentTime\s*=|\.playbackRate\s*=|Array\.from\s*=|\.selected\s*=|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|declarativeNetRequest|adsEnabled/);
+}
+assert.match(read('LICENSE-FSR.txt'),/Advanced Micro Devices/);
+const inputs=['upscale','interpolate','eco'].map(id=>({id}));
+const nodes=new Map(inputs.map(x=>[x.id,x]));
+const element=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
+const values={};
+const context=vm.createContext({
+  chrome:{runtime:{getManifest:()=>m},storage:{local:{get:async d=>d,set:async patch=>Object.assign(values,patch)}},
+    tabs:{query:async()=>[{id:1}],sendMessage:async()=>({width:2560,height:1440,stats:{backend:'WebGPU',input:60,draw:165,generated:120,hz:165,level:0,ageMs:9.5}})}},
+  document:{getElementById:element,querySelector:element,querySelectorAll:()=>inputs},setInterval:()=>0
+});
+for(const f of ['settings.js','popup.js'])vm.runInContext(read(f),context);
+await new Promise(r=>setImmediate(r));
+assert.equal(element('output').textContent,165);
+assert.equal(element('size').textContent,'2560 × 1440');
+for(const x of inputs)assert(read('popup.html').includes('id="'+x.id+'"'));
+assert.deepEqual(inputs.map(x=>x.checked),[true,true,false]);
+inputs[2].checked=true;await inputs[2].onchange();assert.equal(values.eco,true);
+inputs[0].checked=false;await inputs[0].onchange();assert(inputs[1].disabled && inputs[2].disabled);
+console.log('CHZK 10: package, permissions, popup and preferences passed');
