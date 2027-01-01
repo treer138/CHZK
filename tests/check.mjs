@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const base=fileURLToPath(new URL('../extension/',import.meta.url));
 const read=n=>fs.readFileSync(base+n,'utf8');
 const m=JSON.parse(read('manifest.json'));
-assert.equal(m.version,'10.0.0');
-assert.equal(m.name,'치직');
+assert.equal(m.version,'10.1.0');
+assert.equal(m.name,'치직 라이트');
 assert.equal(m.manifest_version,3);
 assert.deepEqual(Object.keys(m).sort(),['action','content_scripts','description','icons','manifest_version','name','permissions','version']);
 assert.equal(m.action.default_popup,'popup.html');
@@ -26,6 +26,13 @@ for(const f of scripts){
   assert.doesNotMatch(code,/\.click\s*\(|\.play\s*\(|\.currentTime\s*=|\.playbackRate\s*=|Array\.from\s*=|\.selected\s*=|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|declarativeNetRequest|adsEnabled/);
 }
 assert.match(read('LICENSE-FSR.txt'),/Advanced Micro Devices/);
+const renderer=read('enhance.js');
+assert.match(renderer,/webplayer-internal-core-ad-ui/);
+assert.match(renderer,/replay \? vodSelector : selector/);
+assert.match(renderer,/v\.addEventListener\(event,resetPair\)/);
+const pathRE=vm.runInNewContext(renderer.match(/const vodPath=(.*);/)[1]);
+for(const path of ['/video/123','/embed/video/456/'])assert(pathRE.test(path));
+for(const path of ['/clips/123','/video/','/video/123/extra','/live/channel'])assert(!pathRE.test(path));
 const inputs=['upscale','interpolate','eco'].map(id=>({id}));
 const nodes=new Map(inputs.map(x=>[x.id,x]));
 const element=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};

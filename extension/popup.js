@@ -38,7 +38,7 @@ async function refresh(){
   text('backend',s?.backend||'');
   text('output',active?s.draw:'–');
   text('rate',s?'fps  /  '+s.hz+' Hz':'fps');
-  text('source',s?'입력 '+s.input+' fps  ·  '+(active?['정밀','균형','경량'][s.level]:'보정 대기'):info?.status||'1080p 라이브를 열어 주세요.');
+  text('source',s?'입력 '+s.input+' fps  ·  '+(active?['정밀','균형','경량'][s.level]:'보정 대기'):info?.status||'1080p 라이브나 다시보기를 열어 주세요.');
   text('size',active?info.width+' × '+info.height:'–');
   text('drops',s?s.dropped+' / '+s.total:'–');
   text('delay',ms(active&&s.generated?s.ageMs:null));

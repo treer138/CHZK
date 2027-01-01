@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "치직",
-  "version": "10.0.0",
-  "description": "비공식 치지직 라이브 화면 보정기 · 1080p 영상의 저지연 프레임 보간과 화질 개선",
+  "name": "치직 라이트",
+  "version": "10.1.0",
+  "description": "비공식 치지직 라이브·다시보기 화면 보정기 · 1080p 영상의 저지연 프레임 보간과 화질 개선",
   "permissions": [
     "storage"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "치직",
+    "default_title": "치직 라이트",
     "default_icon": {
       "16": "icons/16.png",
       "20": "icons/20.png",

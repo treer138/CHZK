@@ -1,9 +1,12 @@
 (()=>{
   'use strict';
-  const version='10.0.0';
+  const version='10.1.0';
   const config={...cqSettings.video,sharpness:45};
   const selector='video.webplayer-internal-video,.chzzk_player video,.pzp-pc video,.u_rmcplayer video';
-  const ads='#preAdVideoContainer,#midAdVideoContainer,[id$="AdPlayerWrapper"],.pre_ad_mini,.mid_ad_mini';
+  const ads='#preAdVideoContainer,#midAdVideoContainer,[id$="AdPlayerWrapper"],.pre_ad_mini,.mid_ad_mini,.webplayer-internal-core-ad-ui';
+  const livePath=/^\/(?:embed\/)?live\//;
+  const vodPath=/^\/(?:embed\/)?video\/\d+\/?$/;
+  const vodSelector='.chzzk_player.type_vod .webplayer-internal-source-wrapper video.webplayer-internal-video';
   let session,failed,route=location.pathname,status='영상 보정 꺼짐';
 
   const header=`#version 300 es
@@ -769,7 +772,22 @@
     let interval=0,stable=0,generated=0,backoff=0,missed=0;
     let pair=false,anchor=0,fresh=false,congested=0;
     let expected=0,ageSum=0,ageSamples=0,ageMax=0,leadSum=0,leadSamples=0;
+    // A seek may finish between two frame callbacks. Drop the old pair immediately.
+    const resetEvents=vodPath.test(route)?['seeking','ratechange','emptied','pause']:[];
+    function resetPair(){
+      history=pair=fresh=false;
+      anchor=period=0;
+      lastTime=lastCount=undefined;
+      canvas.style.display='none';
+      session.stats=null;
+      since=performance.now();
+      baseline=v.getVideoPlaybackQuality();
+      inputs=outputs=ticks=generated=missed=pressure=0;
+      ageSum=ageSamples=ageMax=leadSum=leadSamples=0;
+    }
+    for(const event of resetEvents)v.addEventListener(event,resetPair);
     session={v,canvas,stats:null,dispose(){
+      for(const event of resetEvents)v.removeEventListener(event,resetPair);
       v.removeEventListener('loadedmetadata',syncSource);
       if(frame!==undefined)v.cancelVideoFrameCallback(frame);
       cancelAnimationFrame(raf);
@@ -1030,16 +1048,18 @@
       stop('방송 전환 중');
     }
     if(!config.upscale){observe(null);return stop('영상 보정 꺼짐')}
-    if(document.hidden || !/^\/(embed\/)?live\//.test(location.pathname)){
-      observe(null);return stop('라이브 화면 대기 중');
+    const replay=vodPath.test(route);
+    if(document.hidden || (!replay && !livePath.test(route))){
+      observe(null);return stop('라이브 또는 다시보기 대기 중');
     }
-    const v=[...document.querySelectorAll(selector)].filter(el=>!el.closest(ads) &&
+    const v=[...document.querySelectorAll(replay ? vodSelector : selector)].filter(el=>!el.closest(ads) &&
+      !el.seeking && !el.ended && (!replay || !el.closest('.pzp-pc--adbreak')) &&
       !el.paused && el.readyState>=2 && el.clientWidth && el.clientHeight &&
       el.checkVisibility({opacityProperty:true,visibilityProperty:true}))
       .sort((a,b)=>b.clientWidth-a.clientWidth)[0];
     observe(v);
     if(outside)return stop('화면 밖 · 원본 재생');
-    if(!v || v.videoWidth!==1920 || v.videoHeight!==1080)return stop('1080p 라이브 재생 대기 중');
+    if(!v || v.videoWidth!==1920 || v.videoHeight!==1080)return stop('1080p 라이브 또는 다시보기 재생 대기 중');
     if(document.pictureInPictureElement===v || document.fullscreenElement===v || v.mediaKeys)
       return stop('현재 재생 모드에서는 원본 표시');
     if(v===failed?.v)return stop(failed.message);
