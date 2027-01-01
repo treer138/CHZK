@@ -769,7 +769,7 @@
     let interval=0,stable=0,generated=0,backoff=0,missed=0;
     let pair=false,anchor=0,fresh=false,congested=0;
     let expected=0,ageSum=0,ageSamples=0,ageMax=0,leadSum=0,leadSamples=0;
-    session={v,canvas,dispose(){
+    session={v,canvas,stats:null,dispose(){
       v.removeEventListener('loadedmetadata',syncSource);
       if(frame!==undefined)v.cancelVideoFrameCallback(frame);
       cancelAnimationFrame(raf);
@@ -832,8 +832,8 @@
         canvas.style.display='none';
         const hz=Math.round(1000/interval);
         status=pause?'브라우저 갱신 제한 · 약 '+hz+' Hz · 원본 재생':'화면 갱신 복귀 · 측정 중';
-        canvas.dataset.cqStats=JSON.stringify({version,backend:gpu.name,level,limited,cooldown:!!cooldown,hz,
-          input:0,draw:0,dropped:0,total:0});
+        session.stats={version,backend:gpu.name,level,limited,cooldown:!!cooldown,hz,
+          input:0,draw:0,dropped:0,total:0};
       }
       function tick(now){
         if(session?.canvas!==canvas || !active())return;
@@ -864,7 +864,7 @@
           stable++;
         }else stable=0;
         if(pair){
-          if(v.paused || v.seeking || document.hidden || cooldown || !v.isConnected){
+          if(v.mediaKeys || v.paused || v.seeking || document.hidden || cooldown || !v.isConnected){
             pair=false;anchor=0;return;
           }
           // Align the source clock to the display without rounding the refresh
@@ -920,10 +920,10 @@
           inputs++;
           if(elapsed>=1200){
             const quality=v.getVideoPlaybackQuality();
-            canvas.dataset.cqStats=JSON.stringify({version,backend:gpu.name,level,limited,cooldown:!!cooldown,hz:Math.round(ticks*1000/elapsed),
+            session.stats={version,backend:gpu.name,level,limited,cooldown:!!cooldown,hz:Math.round(ticks*1000/elapsed),
               input:Math.round(inputs*1000/elapsed),draw:0,
               dropped:quality.droppedVideoFrames-baseline.droppedVideoFrames,
-              total:quality.totalVideoFrames-baseline.totalVideoFrames});
+              total:quality.totalVideoFrames-baseline.totalVideoFrames};
             baseline=quality;since=now;inputs=ticks=0;
           }
           schedule();return;
@@ -1009,7 +1009,7 @@
           if(cooldown)status=(ticks?'브라우저 약 '+rate(ticks)+' Hz · ':'')+'원본 재생 · 안정되면 자동 재시도';
           if(total>0)status+=' · 원본 누락 '+dropped+'/'+total;
           if(!outputs && !cooldown)status+=' · 원본 재생';
-          canvas.dataset.cqStats=JSON.stringify({version,backend:gpu.name,level:measuredLevel,pressure,gpuMs,limited,cooldown:!!cooldown,easu:height>1080,sharpness,hz:rate(ticks),input:rate(inputs),draw:rate(outputs),dropped,total,generated:rate(generated),missed,ageMs:ageSamples?ageSum/ageSamples:null,ageMax,ageSamples,phaseLeadMs:leadSamples?leadSum/leadSamples:null});
+          session.stats={version,backend:gpu.name,level:measuredLevel,pressure,gpuMs,limited,cooldown:!!cooldown,easu:height>1080,sharpness,hz:rate(ticks),input:rate(inputs),draw:rate(outputs),dropped,total,generated:rate(generated),missed,ageMs:ageSamples?ageSum/ageSamples:null,ageMax,ageSamples,phaseLeadMs:leadSamples?leadSum/leadSamples:null};
           ageSum=ageSamples=ageMax=leadSum=leadSamples=0;
           since=now;inputs=outputs=ticks=pressure=generated=missed=0;
         }
@@ -1054,7 +1054,7 @@
   chrome.runtime.onMessage.addListener((msg,s,reply)=>{if(msg==='render-status')reply(status);
     if(msg==='ff-monitor'){
       const c=session?.canvas;
-      const stats=c?.dataset.cqStats ? JSON.parse(c.dataset.cqStats) : null;
+      const stats=session?.stats??null;
       reply({status,stats,width:c?.width,height:c?.height,version});
     }});
   chrome.storage.onChanged.addListener((changes,area)=>{

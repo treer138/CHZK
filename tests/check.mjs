@@ -7,6 +7,11 @@ const read=n=>fs.readFileSync(base+n,'utf8');
 const m=JSON.parse(read('manifest.json'));
 assert.equal(m.version,'10.0.0');
 assert.equal(m.name,'치직');
+assert.equal(m.manifest_version,3);
+assert.deepEqual(Object.keys(m).sort(),['action','content_scripts','description','icons','manifest_version','name','permissions','version']);
+assert.equal(m.action.default_popup,'popup.html');
+assert.doesNotMatch(read('popup.html'),/<(?:iframe|object|embed|form)\b|\son\w+\s*=|(?:src|href)\s*=\s*["'](?:https?:|\/\/|data:)/i);
+assert.deepEqual([...read('popup.html').matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),['settings.js','popup.js']);
 assert.deepEqual(m.permissions,['storage']);
 assert.deepEqual(m.content_scripts,[{matches:['https://chzzk.naver.com/*'],js:['settings.js','kernels.js','webgpu.js','enhance.js'],run_at:'document_start'}]);
 const scripts=[...m.content_scripts[0].js,'popup.js'];
@@ -17,6 +22,7 @@ for(const f of [...Object.values(m.icons),...Object.values(m.action.default_icon
 for(const f of scripts){
   const code=read(f);
   new vm.Script(code,{filename:f});
+  assert.doesNotMatch(code,/\beval\s*\(|new Function\s*\(|\bimport\s*\(|\.innerHTML\s*=|document\.cookie|chrome\.(?:cookies|webRequest|scripting|downloads)|\.dataset\.cqStats|data-cq-stats/);
   assert.doesNotMatch(code,/\.click\s*\(|\.play\s*\(|\.currentTime\s*=|\.playbackRate\s*=|Array\.from\s*=|\.selected\s*=|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|declarativeNetRequest|adsEnabled/);
 }
 assert.match(read('LICENSE-FSR.txt'),/Advanced Micro Devices/);
@@ -37,4 +43,10 @@ for(const x of inputs)assert(read('popup.html').includes('id="'+x.id+'"'));
 assert.deepEqual(inputs.map(x=>x.checked),[true,true,false]);
 inputs[2].checked=true;await inputs[2].onchange();assert.equal(values.eco,true);
 inputs[0].checked=false;await inputs[0].onchange();assert(inputs[1].disabled && inputs[2].disabled);
+context.chrome.tabs.sendMessage=async()=>({status:'영상 보정 꺼짐',stats:null});
+await vm.runInContext('refresh()',context);
+for(const id of ['output','backend','delay','size','time','drops']){
+  assert.equal(element(id).textContent,id==='backend'?'':'–');
+}
+assert.equal(element('source').textContent,'영상 보정 꺼짐');
 console.log('CHZK 10: package, permissions, popup and preferences passed');
