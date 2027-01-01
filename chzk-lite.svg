@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="328" viewBox="0 0 1200 328" role="img" aria-label="CHZK Lite — Live video enhancement">
+<defs>
+ <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#101521"/><stop offset=".6" stop-color="#172239"/><stop offset="1" stop-color="#10323d"/></linearGradient>
+ <linearGradient id="ice" x2="1" y2="1"><stop stop-color="#d8fff7"/><stop offset="1" stop-color="#42eaca"/></linearGradient>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#abe5fd" opacity=".17"/></pattern>
+ <clipPath id="box"><rect width="1200" height="328" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#box)">
+<rect width="1200" height="328" fill="url(#bg)"/>
+<path fill="url(#dots)" d="M580 0h620v328H580z"/>
+<g fill="none" stroke="#52efd1" stroke-opacity=".23">
+<path d="M500 382C770 345 858 -78 1230 95"/>
+<path d="M500 378C770 333 858 -59 1230 100"/>
+<path d="M500 374C770 321 858 -40 1230 105"/>
+<path d="M500 370C770 309 858 -21 1230 110"/>
+<path d="M500 366C770 297 858 -2 1230 115"/>
+<path d="M500 362C770 285 858 17 1230 120"/>
+<path d="M500 358C770 273 858 36 1230 125"/>
+<path d="M500 354C770 261 858 55 1230 130"/>
+<path d="M500 350C770 249 858 74 1230 135"/>
+<path d="M500 346C770 237 858 93 1230 140"/>
+<path d="M500 342C770 225 858 112 1230 145"/>
+<path d="M500 338C770 213 858 131 1230 150"/>
+<path d="M500 334C770 201 858 150 1230 155"/>
+<path d="M500 330C770 189 858 169 1230 160"/>
+<path d="M500 326C770 177 858 188 1230 165"/>
+<path d="M500 322C770 165 858 207 1230 170"/>
+<path d="M500 318C770 153 858 226 1230 175"/>
+<path d="M500 314C770 141 858 245 1230 180"/>
+<path d="M500 310C770 129 858 264 1230 185"/>
+<path d="M500 306C770 117 858 283 1230 190"/>
+<path d="M500 302C770 105 858 302 1230 195"/>
+<path d="M500 298C770 93 858 321 1230 200"/>
+<path d="M500 294C770 81 858 340 1230 205"/>
+<path d="M500 290C770 69 858 359 1230 210"/>
+</g>
+<g transform="translate(785 69) skewX(-9)" stroke-width="3">
+<rect x="0" y="27" width="176" height="136" rx="26" fill="#132d3b" fill-opacity=".8" stroke="url(#ice)" opacity="0.23"/>
+<rect x="39" y="18" width="195" height="154" rx="26" fill="#132d3b" fill-opacity=".8" stroke="url(#ice)" opacity="0.45"/>
+<rect x="78" y="9" width="214" height="172" rx="26" fill="#132d3b" fill-opacity=".8" stroke="url(#ice)" opacity="0.7"/>
+<rect x="117" y="0" width="233" height="190" rx="26" fill="#132d3b" fill-opacity=".8" stroke="url(#ice)" opacity="1"/>
+<path d="M207 57Q207 46 218 52L282 89Q293 95 282 101L218 138Q207 144 207 133Z" fill="url(#ice)"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<circle cx="78" cy="76" r="6" fill="#6af4d2"/><text x="97" y="82" font-weight="bold" font-size="18" letter-spacing="4" fill="#91ebda">LIVE VIDEO ENHANCEMENT</text>
+<text x="65" y="193" font-size="110" font-weight="bold" letter-spacing="-5" fill="#f7faff">CHZK <tspan fill="#70e4ca" font-weight="400">Lite</tspan></text>
+<text x="73" y="256" fill="#bdcde0" font-size="23" letter-spacing="1">1080p Live&#160;&#160; /&#160;&#160; WebGPU&#160;&#160; /&#160;&#160; WebGL 2</text>
+</g></g></svg>

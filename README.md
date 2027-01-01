@@ -1,10 +1,32 @@
-# 치직 · CHZK 10.0
+<p align="center">
+  <img src="./chzk-lite.svg" width="100%" alt="CHZK Lite · 치직 라이트">
+</p>
 
-치지직의 **1920×1080 라이브 영상**을 브라우저 안에서 보정하는 비공식 Chromium 확장 프로그램입니다. 화면 크기에 맞춰 영상을 확대하고, 고주사율 화면에서는 원본 프레임 사이의 움직임을 추정해 중간 화면을 그립니다.
+<h1 align="center">치직 라이트</h1>
 
-**[10.0.0 공개용 ZIP 다운로드](https://github.com/treer138/CHZK/releases/download/v10.0.0/CHZK-10.0.0-public.zip)** · [릴리스 및 변경 사항](https://github.com/treer138/CHZK/releases/tag/v10.0.0) · [문제 해결](#문제-해결)
+<p align="center">
+  치지직 <strong>1080p 라이브</strong>를 더 선명하게, 화면 주사율에 맞춰 더 부드럽게.<br>
+  브라우저에서 영상 확대와 프레임 보간을 처리하는 비공식 Chromium 확장 프로그램입니다.
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/treer138/CHZK/releases/download/v10.0.0/CHZK-10.0.0-public.zip">↓ 치직 라이트 10.0.0 다운로드 (.zip)</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/v10.0.0">릴리스 노트</a>
+  &nbsp; · &nbsp; <a href="LICENSE">MIT 라이선스</a>
+</p>
+
+| 화면 개선 | 자동 프레임 보간 | GPU 절약 모드 |
+| :--- | :--- | :--- |
+| 압축 잡음을 줄이고 창 크기에 맞춰 영상을 확대합니다. | 원본 프레임 사이의 움직임을 추정해 고주사율 화면에 중간 프레임을 그립니다. | 보정 해상도를 1080p로 제한해 게임과 방송을 함께 볼 때 GPU 부담을 줄입니다. |
+
+<p align="center">
+  <a href="#설치하기">설치</a> &nbsp; · &nbsp; <a href="#설정과-사용-예시">추천 설정</a> &nbsp; · &nbsp; <a href="#팝업-수치-읽기">성능 확인</a> &nbsp; · &nbsp; <a href="#문제-해결">문제 해결</a> &nbsp; · &nbsp; <a href="#업데이트와-삭제">업데이트</a>
+</p>
 
 ## 설치하기
+
+> [!TIP]
+> **처음 설치하시나요?** ZIP을 풀고 브라우저의 확장 관리에서 개발자 모드를 켠 뒤 `extension` 폴더를 불러오세요. 치직 라이트 10.0.0은 브라우저에 **치직**으로 표시됩니다.
 
 ### 1. 압축 풀기
 
