@@ -2,7 +2,7 @@
   <img src="./chzk-lite.svg" width="100%" alt="CHZK Lite · 치직 라이트">
 </p>
 
-<h1 align="center">치직 라이트</h1>
+<h1 align="center">치직 라이트 · Beta 1</h1>
 
 <p align="center">
   치지직 <strong>1080p 라이브와 다시보기</strong>를 더 선명하게, 화면 주사율에 맞춰 더 부드럽게.<br>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/treer138/CHZK/releases/download/v10.1.0/CHZK-10.1.0-public.zip">↓ 치직 라이트 10.1.0 다운로드 (.zip)</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/v10.1.0">릴리스 노트</a>
+  <strong><a href="https://github.com/treer138/CHZK/releases/download/beta-1/CHZK-Beta-1.zip">↓ 치직 라이트 Beta 1 다운로드 (.zip)</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/treer138/CHZK/releases/tag/beta-1">릴리스 노트</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT 라이선스</a>
 </p>
 
@@ -30,7 +30,7 @@
 
 ### 1. 압축 풀기
 
-릴리스의 **Assets**에서 `CHZK-10.1.0-public.zip`을 받습니다. 계속 보관할 위치에 압축을 모두 풀고 **`extension` 폴더 바로 안에 `manifest.json`이 있는지** 확인하세요. 설치 후에도 브라우저가 이 폴더를 읽으므로 이동하거나 삭제하지 마세요.
+릴리스의 **Assets**에서 `CHZK-Beta-1.zip`을 받습니다. 계속 보관할 위치에 압축을 모두 풀고 **`extension` 폴더 바로 안에 `manifest.json`이 있는지** 확인하세요. 설치 후에도 브라우저가 이 폴더를 읽으므로 이동하거나 삭제하지 마세요.
 
 ```text
 압축을 푼 폴더/
@@ -52,7 +52,7 @@
 2. **개발자 모드**를 켭니다.
 3. **압축해제된 확장 프로그램을 로드** 또는 **Load unpacked**를 누릅니다.
 4. 위에서 확인한 **`extension` 폴더**를 선택합니다. ZIP 파일, 상위 폴더, `manifest.json` 파일을 직접 선택하면 설치되지 않습니다.
-5. 확장 목록에 **치직 라이트 10.1.0**이 표시되고 스위치가 켜졌는지 확인합니다. 자주 사용한다면 브라우저의 확장 메뉴에서 치직 라이트를 도구 모음에 고정하세요.
+5. 확장 목록에 **치직 라이트 Beta 1**이 표시되고 스위치가 켜졌는지 확인합니다. 자주 사용한다면 브라우저의 확장 메뉴에서 치직 라이트를 도구 모음에 고정하세요.
 
 [Chrome 공식 설치 안내](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) · [Edge 공식 설치 안내](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
 

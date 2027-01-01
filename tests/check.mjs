@@ -5,10 +5,10 @@ import vm from 'node:vm';
 const base=fileURLToPath(new URL('../extension/',import.meta.url));
 const read=n=>fs.readFileSync(base+n,'utf8');
 const m=JSON.parse(read('manifest.json'));
-assert.equal(m.version,'10.1.0');
+assert.equal(m.version,'0.1.0');
 assert.equal(m.name,'치직 라이트');
 assert.equal(m.manifest_version,3);
-assert.deepEqual(Object.keys(m).sort(),['action','content_scripts','description','icons','manifest_version','name','permissions','version']);
+assert.deepEqual(Object.keys(m).sort(),['action','content_scripts','description','icons','manifest_version','name','permissions','version','version_name']);
 assert.equal(m.action.default_popup,'popup.html');
 assert.doesNotMatch(read('popup.html'),/<(?:iframe|object|embed|form)\b|\son\w+\s*=|(?:src|href)\s*=\s*["'](?:https?:|\/\/|data:)/i);
 assert.deepEqual([...read('popup.html').matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),['settings.js','popup.js']);
@@ -44,6 +44,7 @@ const context=vm.createContext({
 });
 for(const f of ['settings.js','popup.js'])vm.runInContext(read(f),context);
 await new Promise(r=>setImmediate(r));
+assert.equal(element('version').textContent,'Beta 1');
 assert.equal(element('output').textContent,165);
 assert.equal(element('size').textContent,'2560 × 1440');
 for(const x of inputs)assert(read('popup.html').includes('id="'+x.id+'"'));
@@ -56,4 +57,4 @@ for(const id of ['output','backend','delay','size','time','drops']){
   assert.equal(element(id).textContent,id==='backend'?'':'–');
 }
 assert.equal(element('source').textContent,'영상 보정 꺼짐');
-console.log('CHZK 10: package, permissions, popup and preferences passed');
+console.log('CHZK Beta 1: package, permissions, popup and preferences passed');
